@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boothroyds's Investment Fund Proudly Presents: The Dodgy Sweepstake</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header role="banner">
+    <h1>
+        Boothroyd Investments Proudly Presents:
+        <br>
+        RazBaz's World Cup Sweepstake
+    </h1>
+</header>
+
+<main>
+
+    <section aria-labelledby="ranking-heading" class="card">
+        <h2 id="ranking-heading">🏆 Sweepstake Ranking</h2>
+
+        <p>
+            Rankings are calculated automatically using FIFA World Cup 2026 results.
+            The table updates as tournament data becomes available.
+        </p>
+
+        <div class="table-wrapper">
+            <table class="ranking-table" id="rankingTable">
+                <caption>
+                    Current sweepstake standings
+                </caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Rank</th>
+                        <th scope="col">Member</th>
+                        <th scope="col">Best Team</th>
+                        <th scope="col">Group Pts</th>
+                    </tr>
+                </thead>
+
+                <tbody id="rankingBody">
+                    <tr>
+                        <td colspan="4">
+                            Loading World Cup data...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p class="small">
+        Data source: FIFA World Cup GitHub API • Designed for the Boothroyd Family Sweepstake
+    </p>
+    <p class="small" id="dataStatus"></p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,71 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Basic page metadata -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RazBaz Sweepstake</title>
+    <title>RazBaz's World Cup Sweepstake</title>
 
+    <!-- Fonts used throughout the sweepstake page -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Local styles and favicon -->
     <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>
 
 <body>
+    <!-- Hero image. The logo/background is controlled from CSS. -->
+    <header class="site-header" role="banner"></header>
 
-<header role="banner">
-    <h1>
-        Boothroyd Investments Proudly Presents:
-        <br>
-        RazBaz's World Cup Sweepstake
-    </h1>
-</header>
+    <!-- Upcoming fixtures ribbon. JavaScript fills these three cards with live fixture data. -->
+    <section class="match-ribbon" aria-label="Upcoming World Cup matches">
+        <button class="ribbon-arrow ribbon-arrow-left" type="button" aria-label="Show previous match">‹</button>
 
-<main>
+        <div class="match-ribbon-track" id="matchRibbon" aria-live="polite">
+            <article class="ribbon-match ribbon-match-side" data-ribbon-position="left">
+                <span class="ribbon-match-time">Loading matches...</span>
+                <span class="ribbon-match-teams">World Cup fixtures</span>
+            </article>
 
-    <section aria-labelledby="ranking-heading" class="card">
-        <h2 id="ranking-heading">🏆 Sweepstake Ranking</h2>
+            <article class="ribbon-match ribbon-match-main" data-ribbon-position="center">
+                <span class="ribbon-match-time">Loading matches...</span>
+                <span class="ribbon-match-teams">Next match</span>
+            </article>
 
-        <p>
-            Rankings are calculated automatically using FIFA World Cup 2026 results.
-            The table updates as tournament data becomes available.
-        </p>
-
-        <div class="table-wrapper">
-            <table class="ranking-table" id="rankingTable">
-                <caption>
-                    Current sweepstake standings
-                </caption>
-
-                <thead>
-                    <tr>
-                        <th scope="col">Rank</th>
-                        <th scope="col">Member</th>
-                        <th scope="col">Best Team</th>
-                        <th scope="col">Group Pts</th>
-                    </tr>
-                </thead>
-
-                <tbody id="rankingBody">
-                    <tr>
-                        <td colspan="4">
-                            Loading World Cup data...
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+            <article class="ribbon-match ribbon-match-side" data-ribbon-position="right">
+                <span class="ribbon-match-time">Loading matches...</span>
+                <span class="ribbon-match-teams">World Cup fixtures</span>
+            </article>
         </div>
+
+        <button class="ribbon-arrow ribbon-arrow-right" type="button" aria-label="Show next match">›</button>
     </section>
-</main>
 
-<footer>
-    <p class="small">
-        Data source: FIFA World Cup GitHub API • Designed for the Boothroyd Family Sweepstake
-    </p>
-    <p class="small" id="dataStatus"></p>
-</footer>
+    <main>
+        <!-- Main leaderboard card. JavaScript replaces the loading row with calculated rankings. -->
+        <section aria-labelledby="ranking-heading" class="card">
+            <div class="leaderboard-header">
+                <div>
+                    <h2 id="ranking-heading">Ranking</h2>
+                    <p class="section-intro">The table updates as tournament data becomes available.</p>
+                </div>
+            </div>
 
-<script src="script.js"></script>
+            <div class="table-wrapper">
+                <table class="ranking-table" id="rankingTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">Rank</th>
+                            <th scope="col">Member</th>
+                            <th scope="col">Best Team</th>
+                            <th scope="col">Group Pts</th>
+                        </tr>
+                    </thead>
 
+                    <tbody id="rankingBody">
+                        <tr>
+                            <td colspan="4">Loading World Cup data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Data status is updated by JavaScript when using live or cached API data. -->
+    <footer>
+        <p class="small">Data source: FIFA World Cup API • Designed for the Boothroyd Family Sweepstake</p>
+        <p class="small" id="dataStatus"></p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>

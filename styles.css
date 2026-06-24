@@ -1,252 +1,165 @@
+/*
+==========================================================================
+RAZBAZ WORLD CUP SWEEPSTAKE STYLES
+==========================================================================
+The stylesheet is organised from broad page styles to component styles, then
+responsive overrides. Desktop styles are the default; mobile changes live in
+the final media query.
+*/
+
+/* -----------------------------------------------------------------------
+   Design tokens
+------------------------------------------------------------------------ */
 :root {
     --wc-red: #e63946;
     --wc-orange: #ff7b00;
-    --wc-yellow: #ffd60a;
     --wc-blue: #2563eb;
     --wc-navy: #0f172a;
-
-    --surface: rgba(255,255,255,0.92);
-    --surface-dark: rgba(15,23,42,0.95);
-
-    --text: #111827;
-    --text-light: #f8fafc;
+    --wc-muted: #64748b;
+    --wc-border: #e2e8f0;
+    --wc-focus: #ff7b00;
+    --font-primary: "Rajdhani", sans-serif;
+    --font-secondary: "Inter", sans-serif;
 }
 
-*{
-    box-sizing:border-box;
+/* -----------------------------------------------------------------------
+   Base page setup
+------------------------------------------------------------------------ */
+* {
+    box-sizing: border-box;
 }
 
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-    margin:0;
-    font-family:"Fredoka", system-ui, sans-serif;
-    min-height: 100vh;
-    background:
-        radial-gradient(
-            circle at top left,
-            rgba(255,123,0,0.25),
-            transparent 35%
-        ),
-        radial-gradient(
-            circle at top right,
-            rgba(37,99,235,0.25),
-            transparent 35%
-        ),
-        radial-gradient(
-            circle at bottom,
-            rgba(230,57,70,0.25),
-            transparent 40%
-        ),
-        linear-gradient(
-            135deg,
-            #f8fafc,
-            #eef2ff
-        );
-
-    background-attachment: fixed;
-    color:var(--navy);
-    line-height:1.5;
-}
-
-:root {
-    --font-primary: "Inter", system-ui, sans-serif;
+html {
+    scroll-behavior: smooth;
 }
 
 body {
+    margin: 0;
+    color: white;
+    font-family: var(--font-secondary);
+    background:
+        radial-gradient(circle at top right, rgba(255, 70, 40, 0.18), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(180, 0, 0, 0.25), transparent 35%),
+        linear-gradient(180deg, #090b12, #121722, #0b0f17);
+    background-attachment: fixed;
+}
+
+button {
+    font: inherit;
+}
+
+button,
+a {
+    outline-offset: 3px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--wc-focus);
+}
+
+/* Use the display font for compact, sporty UI labels. */
+thead th,
+.member-toggle,
+.team-toggle,
+.rank-badge {
     font-family: var(--font-primary);
 }
 
-a,
-button,
-summary{
-    outline-offset:3px;
-}
-
-:focus-visible{
-    outline:3px solid var(--focus);
-}
-
-header{
-    min-height:45vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:2rem 1rem;
-    color:white;
-    background:
-        url(https://images.unsplash.com/photo-1518091043644-c1d4457512c6?q=80&w=1031&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
-    background-size:cover;
-    background-position:center;
-}
-
-header h1{
-    margin:0;
-    max-width:900px;
-    font-size:clamp(2rem, 5vw, 4rem);
-    line-height:1.1;
-    text-shadow:2px 2px 10px rgba(0,0,0,.4);
-}
-
-main{
-    padding:1rem;
-    max-width:1400px;
-    margin:auto;
-}
-
-section{
-    margin-block:1.5rem;
-}
-
-.card{
-    background:white;
-    border-radius:1rem;
-    padding:1rem;
-    box-shadow:var(--shadow);
-}
-
-h2{
-    color:var(--dark-green);
-    margin-top:0;
-}
-
-.table-wrapper{
-    overflow-x:auto;
-}
-
-table{
-    width:100%;
-    border-collapse:collapse;
-}
-
-caption{
-    text-align:left;
-    font-weight:700;
-    padding-bottom:1rem;
-    color:var(--navy);
-}
-
-thead th{
-    background:var(--green);
-    color:white;
-    position:sticky;
-    top:0;
-}
-
-th,
-td{
-    border:1px solid var(--border);
-    padding:.75rem;
-    text-align:center;
-}
-
-tbody tr:nth-child(even){
-    background:#f9fbfd;
-}
-
-tbody tr:hover{
-    background:#eef7f1;
-}
-
-.member{
-    text-align:left;
-    font-weight:600;
-}
-
-.teams{
-    text-align:left;
-}
-
-ol{
-    padding-left:1.25rem;
-}
-
-footer{
-    text-align:center;
-    padding:2rem 1rem;
-    color:#4b5563;
-}
-
-.small{
-    font-size:.9rem;
-}
-
-@media (min-width:768px){
-
-    main{
-        padding:2rem;
-    }
-
-    .card{
-        padding:1.5rem;
-    }
-}
-
-.expand-btn {
-    margin-right: 0.5rem;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    cursor: pointer;
-}
-
-.detail-row td {
-    padding: 0;
-}
-
-.participant-details {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.participant-details th,
-.participant-details td {
-    padding: 0.75rem;
-}
-
-.sr-only {
-    position: absolute;
-    left: -9999px;
-}
-
+/* -----------------------------------------------------------------------
+   Header and page shell
+------------------------------------------------------------------------ */
 .site-header {
-    padding: 4rem 1.5rem;
+    width: 100%;
+    min-height: 80vh;
+    display: block;
+    padding: 0;
+    background-image: url("images/RazBazLogo.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+main {
+    max-width: 1400px;
+    margin: 100px auto 0;
+    padding: 0 1.5rem 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+footer {
+    padding: 2rem 1rem;
+    color: #4b5563;
     text-align: center;
 }
 
-.site-header h1 {
-    max-width: 900px;
-    margin: 0 auto;
-
-    font-size: clamp(2rem, 5vw, 4rem);
-    font-weight: 800;
-    line-height: 1.1;
-
-    color: var(--wc-navy);
+.small {
+    font-size: 0.9rem;
 }
 
-.site-header p {
-    margin-top: 1rem;
+/* -----------------------------------------------------------------------
+   Leaderboard card
+------------------------------------------------------------------------ */
+.card {
+    position: relative;
+    margin-top: -100px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 28px;
+    background: linear-gradient(180deg, rgba(18, 22, 35, 0.98), rgba(10, 12, 20, 0.98));
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
 
-    font-size: 1.125rem;
+/* Thin red/orange gradient border around the card. */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(135deg, #ff2b2b, #ff6a00, #ff2b2b);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+}
+
+/* Soft glow at the top of the card. */
+.card::after {
+    content: "";
+    position: absolute;
+    top: -40px;
+    left: 10%;
+    width: 80%;
+    height: 80px;
+    pointer-events: none;
+    background: #ff3c2f;
+    filter: blur(50px);
+    opacity: 0.35;
+}
+
+.section-intro {
+    max-width: 760px;
+    margin: 0 0 1.25rem;
     color: #475569;
 }
 
-.leaderboard {
-    max-width: 1400px;
-    margin: 0 auto 4rem;
+h2 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.45rem, 3vw, 2rem);
+}
 
-    background: var(--surface);
-
-    backdrop-filter: blur(12px);
-
-    border-radius: 24px;
-
-    box-shadow:
-        0 10px 30px rgba(0,0,0,0.08);
+/* -----------------------------------------------------------------------
+   Shared table styles
+------------------------------------------------------------------------ */
+.table-wrapper,
+.details-wrapper,
+.match-history-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 table {
@@ -254,294 +167,489 @@ table {
     border-collapse: collapse;
 }
 
-thead {
-    background: var(--surface-dark);
-    color: white;
-}
-
-th {
+caption {
+    padding-bottom: 1rem;
+    color: var(--wc-navy);
     font-weight: 700;
-    letter-spacing: .03em;
+    text-align: left;
 }
 
 th,
 td {
-    padding: 1rem;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--wc-border);
+    text-align: center;
+    vertical-align: middle;
+}
+
+thead th {
+    border: 0;
+    color: white;
+    background: linear-gradient(90deg, #b60f12, #d81f26);
+}
+
+tbody td {
+    color: white;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: #10141f;
+}
+
+/* Hover effects are desktop-only to avoid tap-state colour flashes on mobile. */
+@media (hover: hover) and (pointer: fine) {
+    .ranking-row:hover td {
+        background: #151b2b;
+    }
 }
 
 tbody tr {
-    transition: background .2s ease;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
-tbody tr:hover {
-    background: rgba(37,99,235,.05);
+.ranking-row {
+    background: transparent;
 }
 
-.expand-btn {
+/* Medal/last-place accent strips on desktop table rows. */
+.rank-1 > td:first-child { border-left: 8px solid #ffd700; }
+.rank-2 > td:first-child { border-left: 8px solid #c0c0c0; }
+.rank-3 > td:first-child { border-left: 8px solid #cd7f32; }
+.rank-last > td:first-child { border-left: 8px solid #dc2626; }
 
-    border: none;
-    background: none;
+.rank-badge {
+    display: inline-flex;
+    min-width: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.08);
+    font-weight: 800;
+}
 
-    padding: .25rem;
+.member,
+.team-name-cell {
+    font-weight: 700;
+    text-align: left;
+}
 
-    width: auto;
-    height: auto;
-
+/* -----------------------------------------------------------------------
+   Expand/collapse buttons
+------------------------------------------------------------------------ */
+.member-toggle,
+.team-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.2rem 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    font-weight: 700;
+    text-align: left;
     cursor: pointer;
 }
 
-.detail-row td {
-    padding: 0;
-}
-
-.participant-details {
+.member-toggle {
     width: 100%;
-    background: #f8fafc;
+    justify-content: flex-start;
 }
 
-.participant-details th {
-    background: #e2e8f0;
-    color: #334155;
-}
-
-.hero-subtitle {
-    display: inline-block;
-
-    padding: .5rem 1rem;
-
+.chevron {
+    display: inline-grid;
+    width: 1.45rem;
+    height: 1.45rem;
+    place-items: center;
     border-radius: 999px;
-
-    background: rgba(255,255,255,.8);
-
     color: var(--wc-blue);
+    background: rgba(37, 99, 235, 0.1);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
 
+.team-toggle .chevron {
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 0.8rem;
+}
+
+.member-toggle[aria-expanded="true"] .chevron,
+.team-toggle[aria-expanded="true"] .chevron {
+    transform: rotate(180deg);
+    background: rgba(37, 99, 235, 0.18);
+}
+
+.detail-row[hidden],
+.match-history-row[hidden] {
+    display: none !important;
+}
+
+.detail-row > td,
+.match-history-row > td {
+    padding: 0;
+    border: 0;
+}
+
+.participant-details thead th,
+.match-history thead th {
+    color: #334155;
+    background: #e2e8f0;
+}
+
+/* -----------------------------------------------------------------------
+   Upcoming matches ribbon
+------------------------------------------------------------------------ */
+.match-ribbon {
+    width: min(1400px, calc(100% - 3rem));
+    min-height: 96px;
+    position: relative;
+    z-index: 12;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.8rem;
+    margin: -44px auto 0;
+    padding: 0.95rem 1rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 22px;
+    background: linear-gradient(90deg, rgba(182, 15, 18, 0.78), rgba(216, 31, 38, 0.68), rgba(182, 15, 18, 0.78));
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+    backdrop-filter: blur(12px);
+}
+
+/* Light shimmer/glow across the ribbon. */
+.match-ribbon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.16), transparent 45%);
+}
+
+.match-ribbon-track {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr;
+    align-items: center;
+    gap: 0.8rem;
+    min-width: 0;
+    touch-action: pan-y;
+}
+
+.ribbon-match {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    color: white;
+    text-align: center;
+    background: rgba(8, 11, 19, 0.24);
+}
+
+.ribbon-match-main {
+    transform: scale(1.04);
+    background: rgba(8, 11, 19, 0.36);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.ribbon-match-side {
+    opacity: 0.82;
+}
+
+.ribbon-match-time,
+.ribbon-match-teams {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ribbon-match-time {
+    font-family: var(--font-primary);
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.ribbon-match-teams {
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
     font-weight: 600;
 }
 
-.team-expand-btn {
-    margin-right: .5rem;
-
-    width: 1.75rem;
-    height: 1.75rem;
-
-    border-radius: 50%;
-
-    border: none;
-
+.ribbon-arrow {
+    position: relative;
+    z-index: 2;
+    display: inline-grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 999px;
+    color: white;
+    background: rgba(8, 11, 19, 0.28);
+    font-size: 2rem;
+    line-height: 1;
     cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.match-history-row td {
-    padding: 0;
+@media (hover: hover) and (pointer: fine) {
+    .ribbon-arrow:hover {
+        transform: translateY(-1px);
+        background: rgba(8, 11, 19, 0.44);
+    }
 }
 
-.match-history {
-    width: 100%;
-    border-collapse: collapse;
+/* -----------------------------------------------------------------------
+   Desktop spacing
+------------------------------------------------------------------------ */
+@media (min-width: 768px) {
+    main {
+        margin: 80px auto 0;
+        padding: 2rem;
+    }
 
-    background: #f8fafc;
+    .card {
+        padding: 1.5rem;
+    }
 }
 
-.match-history th,
-.match-history td {
-    padding: .75rem;
-}
-
-.match-history tbody tr:nth-child(even) {
-    background: rgba(0,0,0,.03);
-}
-
-/* ==========================================
-   MOBILE CARD VIEW
-   ========================================== */
-
+/* -----------------------------------------------------------------------
+   Mobile layout
+------------------------------------------------------------------------ */
 @media (max-width: 768px) {
+    .site-header {
+        min-height: 34vh;
+        padding: 3rem 1rem;
+    }
 
+    .card {
+        padding: 1rem;
+        border-radius: 18px;
+    }
+
+    /* Convert the main ranking table into stacked cards. */
+    .ranking-table,
+    .ranking-table > tbody,
+    .ranking-table > tbody > tr,
+    .ranking-table > tbody > tr > td {
+        display: block;
+        width: 100%;
+    }
+
+    .ranking-table caption,
     .ranking-table thead {
         display: none;
     }
 
-    .ranking-table > tbody > tr:not(.detail-row) {
-        display: block;
+    .ranking-table > tbody > tr.ranking-row {
         margin-bottom: 1rem;
         padding: 1rem;
-        background: white;
         border-radius: 16px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
     }
 
-    .ranking-table > tbody > tr:not(.detail-row) > td {
+    .ranking-table > tbody > tr.ranking-row > td {
         display: flex;
         justify-content: space-between;
-        align-items: center;
-        width: 100%;
-        padding: .5rem 0;
+        gap: 1rem;
+        padding: 0.55rem 0;
         border: 0;
+        font-family: var(--font-primary);
+        font-weight: 600;
+        text-align: right;
     }
 
-    .ranking-table > tbody > tr:not(.detail-row) > td::before {
+    .ranking-table > tbody > tr.ranking-row > td::before {
         content: attr(data-label);
+        flex: 0 0 auto;
+        color: var(--wc-muted);
         font-weight: 700;
+        text-align: left;
     }
 
-    .detail-row td {
+    .ranking-table > tbody > tr.ranking-row > td.member {
+        display: block;
+        text-align: left;
+    }
+
+    .ranking-table > tbody > tr.ranking-row > td.member::before {
+        display: none;
+    }
+
+    .member-toggle {
+        justify-content: space-between;
+        padding: 0.7rem 0;
+        font-size: 1.1rem;
+    }
+
+    /* Move rank accent strips from the table cell to the whole mobile card. */
+    .rank-1 { border-left: 8px solid #ffd700; }
+    .rank-2 { border-left: 8px solid #c0c0c0; }
+    .rank-3 { border-left: 8px solid #cd7f32; }
+    .rank-last { border-left: 8px solid #dc2626; }
+
+    .rank-1 > td:first-child,
+    .rank-2 > td:first-child,
+    .rank-3 > td:first-child,
+    .rank-last > td:first-child {
+        border-left: 0;
+    }
+
+    /* Convert participant detail rows into stacked team cards. */
+    .participant-details,
+    .participant-details tbody,
+    .participant-details tr,
+    .participant-details td {
         display: block;
         width: 100%;
-        padding: 0;
     }
-}
-
-@media (max-width: 768px) {
 
     .participant-details thead {
         display: none;
     }
 
-    .participant-details tbody,
-    .participant-details tr,
-    .participant-details td {
-        display: block;
+    .participant-details tr.team-row {
+        margin: 0.75rem 0;
+        padding: 0.9rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        background: linear-gradient(180deg, rgba(18, 22, 35, 0.98), rgba(10, 12, 20, 0.98));
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
     }
 
-    .participant-details tr {
-
-        margin: 1rem 0;
-
-        padding: 1rem;
-
-        border-radius: 12px;
-
-        background: white;
-
-        box-shadow:
-            0 2px 8px rgba(0,0,0,.06);
-    }
-
-    .participant-details td {
-
+    .participant-details tr.team-row td {
         display: flex;
-
-        justify-content: space-between;
-
         align-items: center;
-
-        padding: .4rem 0;
-
-        border: none;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.4rem 0;
+        border: 0;
+        text-align: right;
     }
 
-    .participant-details td::before {
-
+    .participant-details tr.team-row td::before {
         content: attr(data-label);
-
+        color: var(--wc-muted);
         font-weight: 700;
-
-        color: #64748b;
-
-        margin-right: 1rem;
+        text-align: left;
     }
 
-}
-
-.details-wrapper,
-.match-history-wrapper {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-}
-
-.match-history-row[hidden],
-.detail-row[hidden] {
-    display: none !important;
-}
-
-
-
-.ranking-row.rank-1 {
-    background: linear-gradient(
-        90deg,
-        rgba(255, 215, 0, 0.20),
-        rgba(255, 215, 0, 0.05)
-    );
-}
-
-.ranking-row.rank-2 {
-    background: linear-gradient(
-        90deg,
-        rgba(192, 192, 192, 0.20),
-        rgba(192, 192, 192, 0.05)
-    );
-}
-
-.ranking-row.rank-3 {
-    background: linear-gradient(
-        90deg,
-        rgba(205, 127, 50, 0.20),
-        rgba(205, 127, 50, 0.05)
-    );
-}
-
-.rank-1,
-.rank-2,
-.rank-3 {
-    border-left: 6px solid #16a34a;
-}
-
-.rank-4,
-.rank-5,
-.rank-6 {
-    border-left: 6px solid #2563eb;
-}
-
-.rank-7,
-.rank-8,
-.rank-9 {
-    border-left: 6px solid #f59e0b;
-}
-
-.rank-10,
-.rank-11,
-.rank-12 {
-    border-left: 6px solid #dc2626;
-}
-/* Everyone else alternates */
-
-.ranking-row:nth-child(4n + 1) {
-    background: #ffffff;
-}
-
-.ranking-row:nth-child(4n + 2) {
-    background: #f8fafc;
-}
-
-@media (max-width: 768px) {
-
-    .ranking-row.rank-1 {
-        border-left: 6px solid gold;
+    .participant-details tr.team-row td.team-name-cell {
+        display: block;
+        text-align: left;
     }
 
-    .ranking-row.rank-2 {
-        border-left: 6px solid silver;
+    .participant-details tr.team-row td.team-name-cell::before {
+        display: none;
     }
 
-    .ranking-row.rank-3 {
-        border-left: 6px solid #cd7f32;
+    /* Mobile ribbon shows one match at a time and supports horizontal swiping. */
+    .match-ribbon {
+        width: calc(100% - 2rem);
+        min-height: 88px;
+        display: block;
+        position: relative;
+        margin: -24px auto 110px;
+        padding: 0.8rem;
+        border-radius: 18px;
     }
 
-}
+    .ribbon-arrow {
+        display: none;
+    }
 
-.rank-1 td,
-.rank-2 td,
-.rank-3 td {
-    font-weight: 700;
-}
+    .match-ribbon-track {
+        grid-template-columns: 1fr;
+        gap: 0;
+        cursor: grab;
+    }
 
-.rank-1 td:first-child {
-    border-left: 8px solid #FFD700;
-}
+    .ribbon-match {
+        display: none;
+        padding: 0.85rem;
+    }
 
-.rank-2 td:first-child {
-    border-left: 8px solid #C0C0C0;
-}
+    .ribbon-match-main {
+        display: flex;
+        transform: none;
+    }
 
-.rank-3 td:first-child {
-    border-left: 8px solid #CD7F32;
+    .ribbon-match-time,
+    .ribbon-match-teams {
+        white-space: normal;
+    }
+
+    /* Semi-transparent edge arrows hint that the ribbon is swipeable. */
+    .match-ribbon::before,
+    .match-ribbon::after {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        color: rgba(255, 255, 255, 0.45);
+        font-size: 0.9rem;
+        line-height: 1;
+        pointer-events: none;
+    }
+
+    .match-ribbon::before {
+        content: "❮";
+        left: 6px;
+    }
+
+    .match-ribbon::after {
+        content: "❯";
+        right: 6px;
+    }
+
+    /* Mobile match history is shown as a single compact sentence per match. */
+    .match-history-wrapper {
+        margin: 0 0 1rem;
+    }
+
+    .match-history thead,
+    .match-history td:nth-child(1) {
+        display: none;
+    }
+
+    .match-history tr {
+        display: block;
+        padding: 0.4rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .match-history td {
+        display: inline;
+        padding: 0;
+        border: 0;
+    }
+
+    .match-history td::before {
+        display: none;
+    }
+
+    .match-history td:nth-child(2)::after,
+    .match-history td:nth-child(4)::before {
+        content: " ";
+    }
+
+    .match-history td:nth-child(3) {
+        margin: 0 0.25rem;
+        font-weight: 600;
+    }
+
+    .match-history tbody tr {
+        padding-left: 2rem;
+        text-align: left;
+    }
 }
